@@ -6,6 +6,7 @@
  * https://creativecommons.org/licenses/by/2.0/
  */
 
+using System;
 using UnityEngine;
 using System.Collections;
 
@@ -16,10 +17,46 @@ using System.Collections;
  */
 public class SampleMessageListener : MonoBehaviour
 {
-    // Invoked when a line of data is received from the serial device.
+    private GameObject player;
+   [SerializeField] private GameObject HitBox;
+
+   private void Start()
+   {
+       HitBox.gameObject.SetActive(false);
+   }
+
+   // Invoked when a line of data is received from the serial device.
     void OnMessageArrived(string msg)
     {
         Debug.Log("Message arrived: " + msg);
+        if (msg.Contains("Performed"))
+        {
+             msg = msg.Replace("Performed", "");
+             msg = msg.Replace(" ", "");
+        }
+        Debug.Log(msg);
+        switch (msg)
+        {
+            case "Light" :
+                HitBox.gameObject.SetActive(true);
+                HitBox.gameObject.GetComponent<Renderer>().material.color = Color.red;
+                break;
+            case "Medium" :
+                HitBox.gameObject.SetActive(true);
+                HitBox.gameObject.GetComponent<Renderer>().material.color = Color.green;
+                break;
+            case "Heavy" :
+                HitBox.gameObject.SetActive(true);
+                HitBox.gameObject.GetComponent<Renderer>().material.color = Color.blue;
+                break;
+            case "Special" :
+                HitBox.gameObject.SetActive(true);
+                HitBox.gameObject.GetComponent<Renderer>().material.color = Color.yellow;
+                break;
+            case "Input Failed":
+                HitBox.gameObject.SetActive(false);
+                break;
+        }
     }
 
     // Invoked when a connect/disconnect event occurs. The parameter 'success'
